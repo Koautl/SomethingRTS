@@ -10,6 +10,26 @@ SomethingRTS is a browser-based real-time strategy game built with Phaser. The p
 - MySQL / MySQL2
 - EasyStar.js is configured for a tile grid
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser["Browser\npublic HTML + Phaser game"]
+    Static["Express static files\npublic/"]
+    Auth["Express auth routes\n/signin and /signup"]
+    DB["MySQL database\nmydb.player"]
+    State["Client-side game state\ngold, units, HQ health"]
+    Grid["EasyStar grid setup\npathfinding integration pending"]
+
+    Browser -->|loads pages and assets| Static
+    Browser -->|POST credentials| Auth
+    Auth -->|mysql connection| DB
+    Browser -->|runs| State
+    State -->|initializes| Grid
+```
+
+The server primarily delivers the browser client and handles signup/signin requests. The prototype’s economy, unit movement, combat, and headquarters health currently run in the browser; the MySQL connection is used by the authentication routes. EasyStar is configured in the game client, but blocked-path movement is not yet wired into the game loop.
+
 ## Run locally
 
 Use a disposable local database only. The current server configuration expects MySQL on `localhost` with database `mydb` and the credentials defined in `db.js`.
