@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/game-mechanics.test.js"
+  },
   "dependencies": {
     "3": "^2.1.0",
     "bcrypt": "^5.1.1",
